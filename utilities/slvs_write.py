@@ -559,6 +559,10 @@ class _Eval:
                 cen, s, _ = sk._arc[c["entityA"]]
                 pc, ps = self.uv(cen, x), self.uv(s, x)
                 out.append(2 * _math.hypot(ps[0] - pc[0], ps[1] - pc[1]) - va)
+            elif t == PARALLEL:
+                da = self.line_dir(c["entityA"], x)
+                db = self.line_dir(c["entityB"], x)
+                out.append(da[0] * db[1] - da[1] * db[0])
             elif t == ANGLE:
                 da = self.line_dir(c["entityA"], x)
                 db = self.line_dir(c["entityB"], x)

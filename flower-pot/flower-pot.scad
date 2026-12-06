@@ -5,7 +5,7 @@
 //   * interior tapers from 42 mm (floor) to 52 mm (rim)
 //   * 3 mm wall (measured horizontally) and 3 mm floor
 //   * the top 16 mm is a lip with a 5 mm wall, i.e. 2 mm proud of the body;
-//     a 45 degree chamfer under the lip keeps it printable without supports
+//     a short chamfer under the lip (z 42 to 44, ~43 degrees) keeps it printable without supports
 //   * the inner and outer edges of the lip's top are rounded (1.5 mm radius)
 //   * one 10 mm drain hole through the centre of the floor
 //
@@ -35,7 +35,7 @@ $fn = 180;
 lip_step = lip_wall - wall;           // 2 mm: how far the lip stands proud
 function r_in(z) = d_bottom/2 + (d_top - d_bottom)/2 * (z - floor_t) / (height - floor_t);
 z_lip    = height - lip_h;            // bottom of the full-width lip
-z_cham   = z_lip - lip_step;          // chamfer start (45 degrees)
+z_cham   = z_lip - lip_step;          // chamfer start (steps out 2.175 over 2 mm of height)
 
 // Outer profile (r, z), going up the outside, then down the inside.
 // Floor is flat across the whole base; hole is subtracted afterwards.
